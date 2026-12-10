@@ -24,6 +24,12 @@
     - [Explicit Waits](#explicit-waits)
   - [Selenium vs Puppeteer](#selenium-vs-puppeteer)
   - [Selenium vs Scraping Tools](#selenium-vs-scraping-tools)
+  - [What is Selenium used for in web scraping?](#what-is-selenium-used-for-in-web-scraping)
+  - [Practical use cases](#practical-use-cases)
+  - [Why choose Oxylabs?](#why-choose-oxylabs)
+  - [FAQ](#faq)
+  - [Learn more](#learn-more)
+  - [Contacts](#contacts)
 
 Web scraping involves two broad categories of web pages—pages that need rendering and pages that do not need rendering. Web scraping the pages that need rendering is often called web scraping dynamic web pages. This is where Selenium shines.
 
@@ -32,6 +38,17 @@ Web scraping involves two broad categories of web pages—pages that need render
 The biggest reason for Selenium’s is that it supports writing scripts in multiple programming languages, including Python. It means that you can write Python code to mimic human behavior. The Python script will open the browser, visits web pages, enter text, click buttons, and copy text. This can be combined with other features in Python to save data in simple CSV or complex databases.
 
 In this guide on how to web scrape with Selenium, we will be using Python 3. The code should work with any version of Python above 3.6.
+
+## What is Selenium used for in web scraping?
+
+Selenium drives a real browser. It was built to test web applications, which is exactly why it suits
+scraping pages a plain HTTP request cannot reach: the browser executes the page's JavaScript, so
+what you parse is what a visitor would see.
+
+The cost is weight. A browser per worker is orders of magnitude more memory and time than a `GET`,
+and you now maintain a driver and a browser version alongside your code. This guide covers the setup,
+locating elements, waiting for them to appear — the part most scrapers get wrong — and where Selenium
+stops being the right tool.
 
 ## Setting up Selenium
 
@@ -198,3 +215,60 @@ On the other hand, multiple browser support is missing. Firefox support is limit
 ## Selenium vs Scraping Tools
 
 Selenium is great if you want to learn web scraping. We recommend using it together with BeautifulSoup as well as focus on learning HTTP protocols, methods on how the server and browser exchange data, and how cookies and [headers](https://oxy.yt/nr7T) work.
+
+## Practical use cases
+
+| Use case | What Selenium gives you |
+| --- | --- |
+| Client-rendered pages | The page after its JavaScript has run |
+| Pages behind a login | A real session, carried across requests |
+| Multi-step flows | Clicks, form fills and navigation in order |
+| Infinite scroll | Scroll events the page actually responds to |
+| Visual checks | Screenshots of the rendered result |
+| High-volume collection | Not this — the browser cost dominates |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=Web-Scraping-With-Selenium&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Is Selenium good for web scraping?
+
+For pages that need a browser, yes. For static HTML it is slow and heavy where `requests` plus a
+parser would do the same job in a fraction of the time.
+
+### Implicit or explicit waits?
+
+Explicit, nearly always. An implicit wait applies everywhere and hides the real timing problem; an
+explicit wait says which element you are waiting for and why.
+
+### Selenium or Puppeteer?
+
+Puppeteer is leaner and Chrome-focused; Selenium covers more browsers and languages. The guide
+compares them directly.
+
+### Why does my script fail only sometimes?
+
+Timing. The element was not in the DOM yet. That is the problem explicit waits exist to solve.
+
+### Can I run Selenium headless?
+
+Yes, and you usually should on a server — it is faster and needs no display.
+
+## Learn more
+
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=Web-Scraping-With-Selenium&groupid=877)
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=Web-Scraping-With-Selenium&groupid=877)
+- [Integrations and code examples](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=Web-Scraping-With-Selenium&groupid=877)
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=Web-Scraping-With-Selenium&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=Web-Scraping-With-Selenium&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
